@@ -1,0 +1,111 @@
+<odoo>
+    <data>
+
+        <record id="action_school_teacher" model="ir.actions.act_window">
+            <field name="name">Teachers</field>
+            <field name="res_model">school.management.teacher</field>
+            <field name="view_mode">kanban,list,form</field>
+            <field name="type">ir.actions.act_window</field>
+        </record>
+
+        <record id="view_teacher_list" model="ir.ui.view">
+            <field name="name">school.management.teacher.list</field>
+            <field name="model">school.management.teacher</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="email"/>
+                    <field name="subject_ids" widget="many2many_tags"/>
+                    <field name="phone_no"/>
+                    <field name="age"/>
+                    <field name="gender"/>
+                    <field name="male_count"/>
+                    <field name="female_count"/>
+                    <field name="state"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_teacher_kanban" model="ir.ui.view">
+            <field name="name">school.management.teacher.kanban</field>
+            <field name="model">school.management.teacher</field>
+            <field name="arch" type="xml">
+                <kanban>
+                    <field name="name"/>
+                    <field name="email"/>
+                    <field name="subject_ids"/>
+                    <field name="phone_no"/>
+                    <field name="age"/>
+                    <field name="gender"/>
+                    <field name="male_count"/>
+                    <field name="female_count"/>
+                    <field name="state"/>
+                    <field name="student_ids"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click o_kanban_record" style="background-color: #E8E9E8">
+                                <h2 style="text-align:center; color: #272c3e"><strong><field name="name"/></strong><br/></h2>
+                                <hr style="border: 1px solid #000000"/>
+                                <span><strong>Email:</strong> <field name="email"/></span><br/>
+                                <span><strong>Subjects:</strong> <field name="subject_ids"/></span><br/>
+                                <span><strong>Phone:</strong> <field name="phone_no"/></span><br/>
+                                <span><strong>Age:</strong> <field name="age"/></span><br/>
+                                <span><strong>Gender:</strong> <field name="gender"/></span><br/>
+                                <span><strong>Status:</strong> <field name="state"/></span><br/>
+                                <span><strong>Male Students:</strong> <field name="male_count"/></span><br/>
+                                <span><strong>Female Students:</strong> <field name="female_count"/></span><br/>
+                                <span><strong>Total Students:</strong> <field name="student_ids"/></span>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <record id="view_teacher_form" model="ir.ui.view">
+            <field name="name">school.management.teacher.form</field>
+            <field name="model">school.management.teacher</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="email"/>
+                                <field name="password" password="True"/>
+                                <field name="subject_ids" widget="many2many_tags"/>
+                            </group>
+                            <group>
+                                <field name="phone_no" widget="phone"/>
+                                <field name="age"/>
+                                <field name="gender"/>
+                                <field name="state"/>
+                                <field name="user_id"/>
+                            </group>
+                        </group>
+
+                        <group>
+                            <field name="male_count" readonly="1"/>
+                            <field name="female_count" readonly="1"/>
+                        </group>
+
+                        <notebook>
+                            <page string="Students">
+                                <field name="student_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="roll_no"/>
+                                        <field name="age"/>
+                                        <field name="gender"/>
+                                        <field name="section"/>
+                                        <field name="subject_ids" widget="many2many_tags"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+    </data>
+</odoo>

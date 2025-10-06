@@ -1,0 +1,9 @@
+<odoo>
+    <template id="demo_page">
+        <t t-call="web.layout">
+            <div>
+                <h2> hello,  <t t-esc="name"></t></h2>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<template>
+
+    <t t-name="school_management.learn_js">
+        <h2>Counter:<t t-esc="state.value"/></h2>
+            <button t-on-click="increment">Increment <t t-esc="state.value"/></button>
+            <button t-on-click="decrement">Decrement <t t-esc="state.value"/></button>
+    </t>
+
+</template>

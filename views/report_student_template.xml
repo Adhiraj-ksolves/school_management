@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <template id="report_student">
+            <t t-name="school_management.report_student">
+                <t t-call="web.html_container">
+                    <div class="page">
+                        <h1 style="text-align:center; color:#000000; margin-bottom:10px;">Student Report</h1>
+                        <hr/>
+                        <br/>
+                        <t t-foreach="docs" t-as="stu">
+                             <div style="margin:20px 0; font-size:14px;">
+                                <div style="display:flex; justify-content:space-between; width:100%;">
+                                    <div style="width:45%;">
+                                        <p style="margin-left:20px; font-size:20px;"><strong>Name:</strong> <t t-esc="stu.name"/></p>
+                                        <p style="margin-left:20px; font-size:20px;"><strong>Roll No:</strong> <t t-esc="stu.roll_no"/></p>
+                                        <p style="margin-left:20px; font-size:20px;"><strong>Age:</strong> <t t-esc="stu.age"/></p>
+                                        <p style="margin-left:20px; font-size:20px;"><strong>Father Name:</strong> <t t-esc="stu.father_name"/></p>
+                                    </div>
+                                    <div style="width:45%;">
+                                        <p style="font-size:20px"><strong>Gender:</strong> <t t-esc="stu.gender"/></p>
+                                        <p style="font-size:20px"><strong>Class:</strong> <t t-esc="stu.class_id.name"/></p>
+                                        <p style="font-size:20px"><strong>Section:</strong> <t t-esc="stu.section"/></p>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <br/>
+
+                            <hr/>
+
+
+                            <h1 style="text-align:center; color:#000000; margin-bottom:10px;">Student Exam Results</h1>
+                            <br/>
+                            <hr/>
+                            <br/>
+<!--                            <hr style="text-align:center; color:#000000; margin-bottom:10px;"/>-->
+                            <br/>
+                            <br/>
+                            <table style="width:100%; border-collapse:collapse; font-size:20x;" border="1">
+                                <thead>
+                                    <tr>
+                                        <th style="padding:8px; border:1px solid #00000; font-size:20px; background-color:#D3D3D3">Subject</th>
+                                        <th style="padding:8px; border:1px solid #00000; font-size:20px; background-color:#D3D3D3">Marks</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="stu.exam_result_ids" t-as="result">
+                                        <tr>
+                                            <td style="text-align:center; font-size:20px;"><t t-esc="result.subject_id.name"/></td>
+                                            <td style="text-align:center; font-size:20px;"><t t-esc="result.marks"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                            <br/>
+                            <br/>
+                            <br/>
+                            <br/>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>
+
